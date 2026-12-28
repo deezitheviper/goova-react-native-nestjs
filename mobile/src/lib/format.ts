@@ -8,8 +8,8 @@ export const money = (n:number) => '$' + (Math.round(n*100)/100).toFixed(2)
 
 export const ini = (n:string) => 
     n
-    .split('')
-    .filter(Boolean)
+    .split(' ')
+    .filter(Boolean) //removes falsy values
     .map(x => x[0])
     .join('')
     .slice(0,2)
