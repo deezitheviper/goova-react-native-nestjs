@@ -4,18 +4,49 @@ import { useEffect, useSyncExternalStore } from "react";
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 
+import {Archivo_500Medium,
+  Archivo_600SemiBold,Archivo_700Bold, Archivo_800ExtraBold
+} from '@expo-google-fonts/archivo';
+import {Figtree_400Regular, Figtree_500Medium,
+  Figtree_600SemiBold, Figtree_700Bold
+} from '@expo-google-fonts/figtree';
+import * as SplashScreen from 'expo-splash-screen';
+import {useFonts} from 'expo-font'
+
 import { useApp } from "@/store/app.store";
 import { ThemeProvider, useTheme } from "@/theme/ThemeProvider";
 import '../global.css'
+import { ICON_FONTS } from "@/components/ui/icon";
 
 // wait for the persisted app store (theme, onboarding, profile) to load
 function useHydrated() {
   return useSyncExternalStore(useApp.persist.onFinishHydration, useApp.persist.hasHydrated)
 }
 
+SplashScreen.preventAutoHideAsync().catch(() => {})
+SplashScreen.setOptions({duration:300, fade:true})
+
 export default function RootLayout() {
+
+
+  const [fontsLoaded] = useFonts({
+    Archivo_500Medium,
+    Archivo_600SemiBold,
+    Archivo_700Bold,
+    Archivo_800ExtraBold,
+    Figtree_400Regular,Figtree_500Medium,
+    Figtree_600SemiBold, Figtree_700Bold,
+    ...ICON_FONTS
+  })
+
   const hydrated = useHydrated()
-  if(!hydrated) return null;
+  const ready = fontsLoaded && hydrated
+  useEffect(() => {
+    if(ready) SplashScreen.hideAsync().catch(() => {})
+  },[ready])
+
+  if(!ready) return null;
+  
   return (
     <GestureHandlerRootView style={{flex:1}}>
       <SafeAreaProvider>
