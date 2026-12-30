@@ -90,7 +90,7 @@ export const gCaret = css.keyframes({
 })
 
 // gUp: the house 'rise in" (18px)
-export const kUp = css.keyframes({
+export const gUp = css.keyframes({
     from: {opacity: 0, transform: [{translateY:18}]},
     to: {opacity:1, transform: [{translateY: 0}]}
 })
