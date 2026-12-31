@@ -1,9 +1,10 @@
 import { useApp } from "@/store/app.store";
 import { useTheme } from "@/theme/ThemeProvider";
-import {  View,  Pressable } from "react-native";
+import {  View } from "react-native";
 import { Eyebrow,T } from "@/components/ui/text";
 import { Icon } from "@/components/ui/icon";
 import { FadeUp, PulseRing } from "@/components/motion";
+import { Press } from "@/components/ui/press";
 
 export default function Index() {
   const {c,dark} = useTheme();
@@ -25,13 +26,15 @@ export default function Index() {
           <Icon name="package_2" className="text-inv-ink" />
         </View>
       </FadeUp>
-      <Pressable onPress={() => setTheme(dark ? 'light' : 'dark')}
+      <Press onPress={() => setTheme(dark ? 'light' : 'dark')}
+      haptic="medium"
+      scale={0.92}
       className="rounded-full bg-inv px-5 py-3"
       >
         <T w="b7" className="text-inv-ink">
           {dark ? 'Light Mode' : 'Dark Mode'}
         </T>
-      </Pressable>
+      </Press>
     </FadeUp>
   );
 }
