@@ -123,7 +123,7 @@ export function IconButton({
     icon, onPress, variant = 'surface',size, iconSize, fill, label, className, style,
     color,disabled
 }:{icon:IconName;onPress: () => void; variant?: 'surface'|'bg'|'inv'|'glass'|'float';
-    size?:number; iconSize?:number; fill?:boolean; label?:string; className:string;
+    size?:number; iconSize?:number; fill?:boolean; label?:string; className?:string;
 style?:StyleProp<ViewStyle>; color?:string; disabled?:boolean }){
     const {c} = useTheme()
     const dim = size ?? (variant === 'float' ? 46: 44)
