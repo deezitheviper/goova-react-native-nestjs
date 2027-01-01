@@ -4,10 +4,11 @@ import {  View } from "react-native";
 import { Eyebrow,T } from "@/components/ui/text";
 import { Icon } from "@/components/ui/icon";
 import { FadeUp, PulseRing } from "@/components/motion";
-import { Press } from "@/components/ui/press";
+import { Segmented } from "@/components/ui/controls";
 
 export default function Index() {
-  const {c,dark} = useTheme();
+  const {c} = useTheme();
+  const theme = useApp(s => s.theme)
   const setTheme = useApp(s => s.setTheme)
   return (
     <FadeUp style={{flex:1, alignItems:"center",justifyContent: 'center', gap:12, padding:24}} >
@@ -26,15 +27,15 @@ export default function Index() {
           <Icon name="package_2" className="text-inv-ink" />
         </View>
       </FadeUp>
-      <Press onPress={() => setTheme(dark ? 'light' : 'dark')}
-      haptic="medium"
-      scale={0.92}
-      className="rounded-full bg-inv px-5 py-3"
-      >
-        <T w="b7" className="text-inv-ink">
-          {dark ? 'Light Mode' : 'Dark Mode'}
-        </T>
-      </Press>
+      <Segmented options={[
+        {k: 'light', l: 'Light', icon:'light_mode'},
+        {k: 'dark', l: 'Dark', icon:'dark_mode'},
+        {k: 'auto', l: 'Auto', icon:'contrast'}
+      ]}
+      value={theme ?? 'auto'}
+      onChange={k => setTheme(k === 'auto' ? null : k)}
+      style={{alignSelf: 'stretch'}}
+      />
     </FadeUp>
   );
 }
